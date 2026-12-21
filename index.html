@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b20"><meta name="description" content="Light War AR — a futuristic augmented reality battle game.">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>LIGHT WAR AR</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="app">
+ <header class="topbar"><div class="brand">LIGHT WAR <span>AR</span></div><button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♪ ON</button></header>
+ <main id="menu" class="screen active"><div class="hero"><div class="orb"></div><p class="eyebrow">AUGMENTED REALITY COMBAT</p><h1>LIGHT<br><span>WAR</span></h1><p class="sub">Your world. Your battlefield.</p></div><div class="menu-actions"><button id="startBtn" class="primary">INITIALIZE AR</button><button id="tutorialBtn" class="secondary">HOW TO PLAY</button><button id="levelsBtn" class="secondary">LEVEL SELECT</button><button id="settingsBtn" class="secondary">SETTINGS</button></div><p id="supportText" class="small">Checking AR compatibility…</p></main>
+ <section id="tutorial" class="screen panel"><h2>MISSION BRIEFING</h2><p>1. Start AR and scan a flat surface.</p><p>2. Tap the reticle to deploy your battlefield.</p><p>3. Tap enemies to fire energy bolts.</p><p>4. Survive every wave and defeat the boss.</p><button class="primary backBtn">UNDERSTOOD</button></section>
+ <section id="levels" class="screen panel"><h2>SELECT MISSION</h2><div id="levelList"></div><button class="secondary backBtn">BACK</button></section>
+ <section id="settings" class="screen panel"><h2>SETTINGS</h2><label class="setting">Sound effects <input id="soundToggle" type="checkbox" checked></label><label class="setting">Haptics <input id="hapticToggle" type="checkbox" checked></label><p class="small">Progress is saved on this device.</p><button class="secondary backBtn">BACK</button></section>
+ <section id="hud" class="hud hidden"><div class="stats"><span>HP <b id="health">100</b></span><span>ENERGY <b id="energy">100</b></span><span>SCORE <b id="score">0</b></span><span>TIME <b id="timer">60</b></span></div><div id="waveLabel">WAVE 1</div><div id="reticle">＋</div><div class="combat-actions"><button id="fireBtn" class="fire">FIRE</button><button id="pauseBtn" class="pause">Ⅱ</button></div><p id="arHint">Move your phone slowly to scan a flat surface.</p></section>
+ <section id="pause" class="overlay hidden"><div class="dialog"><h2>PAUSED</h2><button id="resumeBtn" class="primary">RESUME</button><button id="restartBtn" class="secondary">RESTART</button><button id="exitBtn" class="secondary">EXIT TO MENU</button></div></section>
+ <section id="result" class="overlay hidden"><div class="dialog"><h2 id="resultTitle">MISSION COMPLETE</h2><p id="resultText"></p><button id="nextBtn" class="primary">CONTINUE</button><button id="resultMenuBtn" class="secondary">MAIN MENU</button></div></section>
+ <div id="toast" role="status"></div>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>
